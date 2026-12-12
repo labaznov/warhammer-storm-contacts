@@ -13,7 +13,7 @@ using Set=array<Body,Count>;
 
 V socket(const Motion& pose,int i){
     V arm=local(pose.body,pose.elbow[i])-local(pose.body,pose.shoulder[i]);
-    return V{(2*i-1)*.243,.448,.016}+V{arm.x*.048,(arm.y+.284)*.139,arm.z*.184};
+    return V{(2*i-1)*.298,.448,.016}+V{arm.x*.048,(arm.y+.284)*.139,arm.z*.184};
 }
 
 Set anchors(const Motion& pose){
@@ -21,8 +21,8 @@ Set anchors(const Motion& pose){
     return {{
         Body({0,.403,.002},.114,Kind::Steel,0.,0.),
         Body({0,high,-.207},.099,Kind::Steel,.073,.014),
-        Body(socket(pose,0),.145,Kind::Steel,.32,.034),
-        Body(socket(pose,1),.145,Kind::Steel,.32,.034),
+        Body(socket(pose,0),.175,Kind::Steel,.32,.034),
+        Body(socket(pose,1),.175,Kind::Steel,.32,.034),
         Body({-.231,.351+.012*sin(1.3*pose.id),-.167},.071,Kind::Brass,.93,.079),
         Body({ .231,.351+.012*sin(1.3*pose.id),-.167},.071,Kind::Brass,.93,.079)
     }};
@@ -86,6 +86,7 @@ struct Outfit {
 struct Wardrobe {
     Outfit fit;
     F body,pack,cap[2],flask[2],former[Count];
+    bool hood=false,shawl=false;
     mutable double fold=0.,trail=0.;
     Wardrobe(const Motion& pose):fit(pose),body(pose.body){
         auto& kit=fit.pieces;
@@ -104,14 +105,18 @@ struct Wardrobe {
         for(int i=1;i<Count;i++)former[i].o=body(fit.previous[i].center);
     }
     V collar(V p,int side)const{
-        V point=gear::press(p,cap[side],former[Left+side],{.168,.147,.194},Kind::Wool,dt,.011);
+        V point=gear::press(p,cap[side],former[Left+side],{.186,.191,.213},Kind::Wool,dt,.011);
         fold=max(fold,len(point-p));
         return point;
     }
     V cape(V p,int side,int id)const{
-        V point=gear::press(p,pack,former[Pack],{.234,.279,.152},Kind::Canvas,dt,.014);
+        V point=gear::press(p,pack,former[Pack],{.234,.279,.17},Kind::Canvas,dt,.014);
         point=gear::press(point,flask[side],former[Flask+side],{.079,.103,.071},Kind::Wool,dt,.008);
-        if(!id)point=gear::press(point,cap[side],former[Left+side],{.166,.149,.185},Kind::Wool,dt,.009);
+        // Upper louvre housing under the two top clasps. Its shield stands
+        // proud of the pack cloth, leaving a compressed strip under load.
+        if(!id)point=gear::press(point,pack.at({0,.094,-.081}),
+            former[Pack].at({0,.094,-.081}),{.215,.153,.102},Kind::Wool,dt,.014);
+        if(!id)point=gear::press(point,cap[side],former[Left+side],{.181,.19,.207},Kind::Wool,dt,.009);
         trail=max(trail,len(point-p));
         return point;
     }

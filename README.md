@@ -1,6 +1,12 @@
-# Warhammer Storm · Contacts
+# Warhammer Storm · Contacts 2.0
 
-[Demoscene](https://github.com/labaznov?tab=repositories&q=topic%3Ademoscene) · [Warhammer Storm](https://github.com/labaznov/warhammer-storm) · [Materials](https://github.com/labaznov/warhammer-storm-materials) · [Motion](https://github.com/labaznov/warhammer-storm-motion)
+[Demoscene](https://github.com/labaznov?tab=repositories&q=topic%3Ademoscene) · [Storm](https://github.com/labaznov/warhammer-storm) · [Motion](https://github.com/labaznov/warhammer-storm-motion) · [Materials](https://github.com/labaznov/warhammer-storm-materials) · [Characters](https://github.com/labaznov/warhammer-storm-characters) · [Environment](https://github.com/labaznov/warhammer-storm-environment)
+
+## Version 2.0
+
+The fitted wardrobe moves the leader's pack and adds a raised contact volume under its upper louvres. Each moving shoulder deforms wool with an ellipsoid fitted to the armoured shell. The default outfit exposes both pauldrons. Set `hood` and `shawl` on a wardrobe to select alternate clothing when rendering through the Characters kit. The low-level collision and pressure functions are unchanged.
+
+The optional assembly uses the 2.0 Motion package. The standalone example and tests need only this checkout.
 
 A steel pauldron and a brass flask on a short strap meet as an animated runner leans forward. The example computes how far each mount moves, then presses wool under a clasp.
 
